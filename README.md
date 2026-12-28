@@ -26,11 +26,12 @@ Auditar una semana simulada de entrenamiento (6 sesiones) para calcular la carga
 * Al ser un ejercicio práctico, faltan variables fisiológicas y de contexto (frecuencia cardíaca máxima, calidad de sueño, historial de lesiones e individualización por jugador).
 * Próxima mejora: separar la regla de alerta en `ALERTA_VOLUMEN` vs. `ALERTA_RPE` para evitar falsos positivos como el del martes, y rehacer la gráfica sin superposición de etiquetas.
 
-## Estructura del repositorio
-* `sql/` — Scripts de creación de tabla y consultas analíticas (`query_3` y `query_4`).
-* `data/` — Resultados exportados desde Beekeeper Studio.
-* `images/` — Gráfica de resumen semanal.
-
+## Archivos en este repositorio
+* `README.md` — Documentación, nota de transparencia, hallazgos y consultas SQL.
+* `Sport Data Grafico.png` — Gráfica resumen de carga (`sRPE`) y densidad de sprints.
+* `Sport Data query_3-2026-12-26_82558.xlsx` — Exportación de carga y sprints por hora.
+* `Sport Data query_4-2026-12-26_82621.xlsx` — Exportación con regla de control (`status_flag`).
+  
 
 ## Consultas SQL utilizadas
 
@@ -44,9 +45,10 @@ SELECT
     ROUND(sprints / (duration_min / 60.0), 2) AS sprints_per_hour
 FROM sessions_week
 ORDER BY srpe DESC;
-
+```
 
 ### Query #4 — Detección de anomalías / Regla de control
+```sql
 -- Detección de anomalías / Regla de control --
 WITH calc AS (
     SELECT
