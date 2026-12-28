@@ -30,3 +30,38 @@ Auditar una semana simulada de entrenamiento (6 sesiones) para calcular la carga
 * `sql/` — Scripts de creación de tabla y consultas analíticas (`query_3` y `query_4`).
 * `data/` — Resultados exportados desde Beekeeper Studio.
 * `images/` — Gráfica de resumen semanal.
+
+
+## Consultas SQL utilizadas
+
+### Query #3 — Carga subjetiva (sRPE) y densidad de sprints
+```sql
+-- Carga subjetiva total (sRPE) / Densidad de sprints --
+SELECT
+    day,
+    sport_focus,
+    (duration_min * rpe_1_10) AS srpe,
+    ROUND(sprints / (duration_min / 60.0), 2) AS sprints_per_hour
+FROM sessions_week
+ORDER BY srpe DESC;
+
+-- Detección de anomalías / Regla de control --
+WITH calc AS (
+    SELECT
+        day,
+        sport_focus,
+        rpe_1_10,
+        distance_km,
+        (duration_min * rpe_1_10) AS srpe,
+        ROUND(sprints / (duration_min / 60.0), 2) AS sprints_per_hour
+    FROM sessions_week
+)
+SELECT
+    *,
+    CASE
+        WHEN rpe_1_10 >= 8 OR srpe > (SELECT AVG(srpe) FROM calc) THEN 'ALERTA'
+        ELSE 'OK'
+    END AS status_flag
+FROM calc
+ORDER BY srpe DESC;
+
