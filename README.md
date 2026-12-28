@@ -11,7 +11,7 @@ Auditar una semana simulada de entrenamiento (6 sesiones) para calcular la carga
 * **Python (`pandas` + `matplotlib`):** Generación de la gráfica resumen.
 
 ## Visualización de resultados
-![Auditoría Semanal de Carga (sRPE) vs. Densidad de Sprints](images/auditoria_carga_semanal.png)
+![Auditoría Semanal de Carga (sRPE) vs. Densidad de Sprints](Sport%20Data%20Grafico.png)
 
 ## Hallazgos clave
 * **Carga total semanal (`sRPE`):** `2,585` (promedio por sesión: `430.83`).
