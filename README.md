@@ -45,6 +45,8 @@ SELECT
 FROM sessions_week
 ORDER BY srpe DESC;
 
+
+### Query #4 — Detección de anomalías / Regla de control
 -- Detección de anomalías / Regla de control --
 WITH calc AS (
     SELECT
